@@ -6,6 +6,7 @@
 #include "io/io.hpp"
 #include "wave/wave.hpp"
 #include "MST-realisations/mst.hpp"
+#include "k-means/kmean.hpp"
 #include <chrono>
 #include <fstream>
 
@@ -49,6 +50,17 @@ int main() {
 		}
 		/* собираем точки из сетки в один вектор */
 		std::vector<Point> points = collectPoints(grid);
+		
+		/* k-means */
+		
+		//int k = static_cast<int>(cones.size());
+		int k = 8;
+
+		//KMeanResult result = kmean(points,k,false);
+		//KMeanResult result_sq = kmean(points, k,true);
+
+		/*  */
+
 		
 		/* == измеряем время == */
 		Kruskal_1 kruskal1;
@@ -97,7 +109,33 @@ int main() {
 		std::cout << "  Time: " << time2 << " ms\n";
 
 		/* == конец измерения == */
+
+		/* == k-mean == */
+
+		// Первый K-means: обычное расстояние
+		auto start3 = std::chrono::steady_clock::now();
+
+		KMeanResult result = kmean(points, k, false);
+
+		auto end3 = std::chrono::steady_clock::now();
+
+
+		// Второй K-means: квадрат расстояния
+		auto start4 = std::chrono::steady_clock::now();
+
+		KMeanResult resultSquared = kmean(points, k, true);
+
+		auto end4 = std::chrono::steady_clock::now();
+
+
+		// Вычисляем время в миллисекундах
+		std::chrono::duration<double, std::milli> time3 = end3 - start3;
+		std::chrono::duration<double, std::milli> time4 = end4 - start4;
+
+		std::cout << "K-means (Euclidean): "<< time3.count() << " ms\n";
+		std::cout << "K-means (Squared):   "<< time4.count() << " ms\n";
 		
+		/* конец измерения */
 		/*
 		std::ofstream fout1("txt/mst-full.txt");
 		writeMST(points, mst1, fout1);
@@ -112,6 +150,17 @@ int main() {
 
 		std::ofstream lengths2("txt/lengths-grid.txt");
 		writeEdgeLengths(mst2, lengths2);
+
+		std::ofstream fout3("txt/kmeans-clusters.txt");
+		WriteClusters(points, result.labels, fout3);
+
+		std::ofstream foutcenters("txt/kmeans-centers.txt");
+		
+		/* запись координат центров клстеров k mean */
+		for (const Point& p : result.centers) {
+				foutcenters << p.getX() << " "
+						<<p.getY() << '\n';
+		}
 
 		/* ======================= */
 
