@@ -43,4 +43,6 @@ class Cone : public Circle {
 };
 
 double distance(const Point& a, const Point& b);
+
+double distance_square(const Point& a, const Point& b);
 				

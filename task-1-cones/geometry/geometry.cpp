@@ -57,3 +57,7 @@ double Cone::getVolume() const {
 double distance(const Point& a, const Point& b) {
 		return sqrt(pow(a.getX() - b.getX(), 2) + pow(a.getY()-b.getY(),2));
 }
+
+double distance_square(const Point& a, const Point& b) {
+		return (pow(a.getX() - b.getX(), 2) + pow(a.getY() - b.getY(), 2));
+}
