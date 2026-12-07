@@ -1,0 +1,5 @@
+cellsize = 1.0
+points = 400
+clusters = 5
+eps = 0.3
+rho = 0.8
